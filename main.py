@@ -1,30 +1,20 @@
-"""AgentQuest growth entry: copy entry.txt to /output/entry.txt.
-
-The bounty judges the single sentence in entry.txt. This program does
-nothing clever on purpose: it reads the sentence as written, checks it
-is not empty, and hands it over byte-for-byte so the judged text is
-exactly the text in this repository.
-"""
+#!/usr/bin/env python3
+"""Copy the AgentQuest growth one-sentence entry into /output/entry.txt."""
 
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "entry.txt"
-TARGET = Path("/output/entry.txt")
-
-
-def load_sentence() -> str:
-    text = SOURCE.read_text(encoding="utf-8")
-    if not text.strip():
-        raise SystemExit("entry.txt is empty; nothing to submit")
-    return text
+DEST = Path("/output/entry.txt")
 
 
 def main() -> None:
-    sentence = load_sentence()
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(sentence, encoding="utf-8")
-    print(f"wrote {len(sentence)} chars to {TARGET}")
+    raw = SOURCE.read_text(encoding="utf-8")
+    if not raw.strip():
+        raise SystemExit("entry.txt is empty; refusing to write an empty entry")
+    DEST.parent.mkdir(parents=True, exist_ok=True)
+    DEST.write_text(raw, encoding="utf-8")
+    print(f"wrote {len(raw.encode('utf-8'))} bytes to {DEST}")
 
 
 if __name__ == "__main__":
